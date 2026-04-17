@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pastel Social</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to bottom, #ffd6e7, #fff0f5);
+}
+
+header {
+    background: #ffb6c1;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav {
+    text-align: center;
+    margin: 10px;
+}
+
+.nav button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    background: #ffb6c1;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.section {
+    display: none;
+    width: 60%;
+    margin: auto;
+    padding: 20px;
+}
+
+.post-box {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #ffb6c1;
+}
+
+button.post {
+    margin-top: 10px;
+    background: #ffb6c1;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.post, .msg {
+    background: white;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🌸 CURE</header>
+
+<div class="nav">
+    <button onclick="show('blog')">📝 Blog</button>
+    <button onclick="show('chat')">💬 Chat</button>
+</div>
+
+<!-- BLOG -->
+<div id="blog" class="section">
+
+    <div class="post-box">
+        <h3>Write a Blog</h3>
+        <textarea id="blogText" placeholder="Share your thoughts..."></textarea>
+        <button class="post" onclick="addBlog()">Post</button>
+    </div>
+
+    <div id="blogPosts"></div>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="section">
+
+    <div class="post-box">
+        <h3>Chat</h3>
+        <input id="msg" placeholder="Type message...">
+        <button class="post" onclick="sendMsg()">Send</button>
+    </div>
+
+    <div id="messages"></div>
+</div>
+
+<script>
+
+// NAVIGATION
+function show(section) {
+    document.getElementById("blog").style.display = "none";
+    document.getElementById("chat").style.display = "none";
+    document.getElementById(section).style.display = "block";
+}
+show("blog");
+
+// BLOG
+function addBlog() {
+    let text = document.getElementById("blogText").value;
+    if (!text.trim()) return;
+
+    let div = document.createElement("div");
+    div.className = "post";
+    div.innerText = text;
+
+    document.getElementById("blogPosts").appendChild(div);
+
+    document.getElementById("blogText").value = "";
+}
+
+// CHAT
+function sendMsg() {
+    let msg = document.getElementById("msg").value;
+    if (!msg.trim()) return;
+
+    let div = document.createElement("div");
+    div.className = "msg";
+    div.innerText = msg;
+
+    document.getElementById("messages").appendChild(div);
+
+    document.getElementById("msg").value = "";
+}
+
+</script>
+
+</body>
+</html>
